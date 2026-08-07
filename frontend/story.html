@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Identity Verification Hub - Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00d4e8;
+    --green: #4af0a0;
+    --bg: #0a0e14;
+    --surface: #0f1520;
+    --border: rgba(0,212,232,0.18);
+    --text: #cdd6f4;
+    --muted: #7380a3;
+    --font: 'Share Tech Mono', 'Courier New', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    padding: 16px 12px 24px;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,232,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,232,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+  .app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    display: grid;
+    gap: 12px;
+  }
+  .page-title {
+    text-align: center;
+    color: var(--cyan);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-size: 0.78rem;
+    padding-top: 2px;
+  }
+  .page-links {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border: 1px solid rgba(0,212,232,0.24);
+    background: rgba(0,212,232,0.03);
+    color: var(--cyan);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    padding: 8px 6px;
+    border-radius: 3px;
+  }
+  .page-link.active {
+    color: var(--green);
+    border-color: rgba(74,240,160,0.4);
+    background: rgba(74,240,160,0.06);
+  }
+  .panel {
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(15,21,32,0.96), rgba(10,14,20,0.98));
+    border-radius: 4px;
+    padding: 14px;
+  }
+  .panel-title {
+    color: var(--cyan);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-size: 0.68rem;
+    margin-bottom: 8px;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .story-card {
+    border: 1px solid rgba(0,212,232,0.14);
+    background: rgba(0,212,232,0.03);
+    border-radius: 3px;
+    padding: 10px;
+  }
+  .story-card h3 {
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.62rem;
+    margin-bottom: 6px;
+  }
+  .story-card p {
+    color: var(--text);
+    opacity: 0.92;
+    line-height: 1.55;
+    font-size: 0.7rem;
+  }
+  .sequence {
+    display: grid;
+    gap: 8px;
+  }
+  .sequence-step {
+    display: grid;
+    grid-template-columns: 95px 1fr;
+    gap: 8px;
+    border: 1px dashed rgba(0,212,232,0.2);
+    border-radius: 3px;
+    padding: 8px;
+  }
+  .sequence-step .label {
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    font-size: 0.62rem;
+    text-transform: uppercase;
+  }
+  .sequence-step .text {
+    color: var(--muted);
+    font-size: 0.68rem;
+    line-height: 1.45;
+  }
+  @media (max-width: 700px) {
+    .story-grid { grid-template-columns: 1fr; }
+    .sequence-step { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="page-title">Identity Verification Hub - Story</div>
+  <div class="page-links" aria-label="Biometric project pages">
+    <a class="page-link" href="index.html">App</a>
+    <a class="page-link active" href="story.html">Story</a>
+    <a class="page-link" href="architecture-diagram.html">Visual Diagram</a>
+  </div>
+
+  <section class="panel">
+    <div class="panel-title">Project Story</div>
+    <div class="story-grid">
+      <article class="story-card">
+        <h3>Challenge</h3>
+        <p>Create a biometric verification experience that feels immediate to the user while securely handling image uploads, asynchronous verification, and state tracking in a cloud-native architecture.</p>
+      </article>
+      <article class="story-card">
+        <h3>Approach</h3>
+        <p>Use a two-stage upload flow with short-lived signed session tokens, then run face comparison asynchronously in a worker to keep API response times fast and predictable.</p>
+      </article>
+      <article class="story-card">
+        <h3>Security</h3>
+        <p>Guardrails include API throttling, WAF rate limiting, strict CORS, token validation, and managed secrets. Legacy static token fallback remains optional and off by default.</p>
+      </article>
+      <article class="story-card">
+        <h3>Outcome</h3>
+        <p>Users see clear verification states (pending, verified, rejected, timeout), while the backend maintains durable status history and similarity scores for downstream audit and automation.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">Runtime Sequence</div>
+    <div class="sequence">
+      <div class="sequence-step">
+        <div class="label">1. Init Session</div>
+        <div class="text">Frontend requests INIT_SESSION and receives a short-lived session token bound to user_id.</div>
+      </div>
+      <div class="sequence-step">
+        <div class="label">2. Upload Assets</div>
+        <div class="text">ID and selfie are sent as base64 payloads to POST /upload and persisted to S3.</div>
+      </div>
+      <div class="sequence-step">
+        <div class="label">3. Async Verify</div>
+        <div class="text">Upload service invokes verification worker, which runs Rekognition CompareFaces and writes status + similarity to DynamoDB.</div>
+      </div>
+      <div class="sequence-step">
+        <div class="label">4. Poll Status</div>
+        <div class="text">Frontend polls STATUS until terminal state. UI then updates bars and operator log with final result.</div>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>
